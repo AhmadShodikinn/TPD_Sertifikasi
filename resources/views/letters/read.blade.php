@@ -12,24 +12,27 @@
         <div class="w-90">
             <div class="bg-white p-4 rounded shadow-sm" style="padding-left: 10px; padding-right: 10px;">
 
-                {{-- Detail Surat --}}
                 <div class="mb-3">
-                    <h6><strong>Nomor:</strong> 001/IX/2025</h6>
-                    <h6><strong>Kategori:</strong> Undangan</h6>
-                    <h6><strong>Judul:</strong> Undangan Rapat Bulanan</h6>
-                    <h6><strong>Waktu Unggah:</strong> 2025-09-06 10:30</h6>
+                    <h6><strong>Nomor:</strong> {{ $arsip->nomor_surat }}</h6>
+                    <h6><strong>Kategori:</strong> {{ $arsip->kategori->nama_kategori ?? '-' }}</h6>
+                    <h6><strong>Judul:</strong> {{ $arsip->judul }}</h6>
+                    <h6><strong>Waktu Unggah:</strong> {{ $arsip->created_at->format('Y-m-d H:i') }}</h6>
                 </div>
 
-                {{-- Preview PDF --}}
                 <div class="mb-4">
-                    <iframe src="{{ asset('storage/surat/example.pdf') }}" width="100%" height="500px" style="border:1px solid #ddd;"></iframe>
+                    @if ($arsip->file_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($arsip->file_path))
+                        <iframe src="{{ asset('storage/' . $arsip->file_path) }}" width="100%" height="500px" style="border:1px solid #ddd;"></iframe>
+                    @else
+                        <p class="text-danger">File tidak ditemukan.</p>
+                    @endif
                 </div>
 
-                {{-- Tombol Aksi --}}
                 <div class="text-left">
-                    <a href="{{ url('/arsip') }}" class="btn btn-secondary">Kembali</a>
-                    <a href="{{ asset('storage/surat/example.pdf') }}" class="btn btn-success" download>Unduh</a>
-                    <a href="{{ url('/arsip/1/edit') }}" class="btn btn-primary">Edit / Ganti File</a>
+                    <a href="{{ route('arsip.index') }}" class="btn btn-secondary">Kembali</a>
+                    @if ($arsip->file_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($arsip->file_path))
+                        <a href="{{ asset('storage/' . $arsip->file_path) }}" class="btn btn-success" download>Unduh</a>
+                    @endif
+                    <a href="{{ route('arsip.edit', $arsip->id) }}" class="btn btn-primary">Edit / Ganti File</a>
                 </div>
 
             </div>

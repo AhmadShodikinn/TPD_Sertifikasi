@@ -11,12 +11,12 @@
         <li class="menu-header">Menu</li>
 
         <li>
-            <a class="nav-link" href="{{ url('/') }}">
+            <a class="nav-link" href="{{ url('/arsip') }}">
                 <i class="fas fa-archive"></i> <span>Arsip</span>
             </a>
         </li>
         <li>
-            <a class="nav-link" href="{{ url('/kategori') }}">
+            <a class="nav-link" href="{{ url('/categories') }}">
                 <i class="fas fa-folder"></i> <span>Kategori Surat</span>
             </a>
         </li>

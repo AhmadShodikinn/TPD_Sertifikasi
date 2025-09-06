@@ -12,12 +12,10 @@
         <div class="w-90">
             <div class="bg-white p-4 rounded shadow-sm d-flex align-items-center" style="gap: 20px;">
 
-                {{-- Gambar Profil --}}
                 <div>
                     <img src="{{ asset('assets/img/avatar/profile.jpg') }}" alt="Foto Profil" class="img-thumbnail" style="width: 300px; height: 300px; object-fit:fill;">
                 </div>
 
-                {{-- Informasi Pembuat --}}
                 <div>
                     <h5 class="mb-3">Aplikasi ini dibuat oleh:</h5>
                     <p><strong>Nama:</strong> Ahmad Shodikin</p>

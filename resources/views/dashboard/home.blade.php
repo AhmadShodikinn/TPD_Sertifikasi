@@ -3,65 +3,73 @@
 @section('title', 'Arsip Surat')
 
 @section('content')
-    <section class="section">
-        <div class="section-header">
+<section class="section">
+    <div class="section-header">
         <h1>Arsip Surat</h1>
-        </div>
+    </div>
 
-        <div class="section-body">
-            <h2 class="section-title">Berikut ini adalah surat-surat yang telah terbit dan diarsipkan</h2>
-            <p class="section-lead">Klik "Lihat" pada kolom aksi untuk menampilkan surat</p>
+    <div class="section-body">
+        <h2 class="section-title">Berikut ini adalah surat-surat yang telah terbit dan diarsipkan</h2>
+        <p class="section-lead">Klik "Lihat" pada kolom aksi untuk menampilkan surat</p>
 
-            {{-- Form Pencarian --}}
-            <form method="GET" action="{{ url('/arsip') }}" class="mb-4">
-                <div class="row align-items-center">
-                    <div class="col-md-2">
-                        <label class="font-weight-bold">Cari Surat</label>
-                    </div>
-                    <div class="col-md-6">
-                        <input type="text" name="search" class="form-control" placeholder="Masukkan kata kunci..." value="{{ request('search') }}">
-                    </div>
-                    <div class="col-md-2">
-                        <button type="submit" class="btn btn-primary btn-block">Cari</button>
-                    </div>
+        <form method="GET" action="{{ route('arsip.index') }}" class="mb-4">
+            <div class="row align-items-center">
+                <div class="col-md-2">
+                    <label class="font-weight-bold">Cari Surat</label>
                 </div>
-            </form>
-
-            {{-- Tabel Data Arsip --}}
-            <div class="table-responsive">
-                <table class="table table-striped table-bordered">
-                    <thead>
-                        <tr>
-                            <th>No</th>
-                            <th>Nomor Surat</th>
-                            <th>Kategori</th>
-                            <th>Judul</th>
-                            <th>Waktu Unggah</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {{-- Contoh data dummy --}}
-                        <tr>
-                            <td>1</td>
-                            <td>001/IX/2025</td>
-                            <td>Undangan</td>
-                            <td>Undangan Rapat Bulanan</td>
-                            <td>2025-09-06 10:30</td>
-                            <td>
-                                <a href="#" class="btn btn-danger btn-sm">Hapus</a>
-                                <a href="#" class="btn btn-warning btn-sm">Unduh</a>
-                                <a href="#" class="btn btn-info btn-sm">Lihat</a>
-                            </td>
-                        </tr>
-                        {{-- Ulangi untuk data berikutnya --}}
-                    </tbody>
-                </table>
+                <div class="col-md-6">
+                    <input type="text" name="search" class="form-control" placeholder="Masukkan kata kunci..." value="{{ request('search') }}">
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary btn-block">Cari</button>
+                </div>
             </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead>
+                    <tr>
+                        <th>Nomor Surat</th>
+                        <th>Kategori</th>
+                        <th>Judul</th>
+                        <th>Waktu Unggah</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($arsipSurats as $arsip)
+                    <tr>
+                        <td>{{ $arsip->nomor_surat }}</td>
+                        <td>{{ $arsip->kategori->nama_kategori ?? 'Tidak Ada' }}</td>
+                        <td>{{ $arsip->judul }}</td>
+                        <td>{{ \Carbon\Carbon::parse($arsip->waktu_unggah)->format('Y-m-d H:i') }}</td>
+                        <td>
+                            <form action="{{ route('arsip.destroy', $arsip) }}" method="POST" style="display:inline-block;" onsubmit="return confirm('Yakin ingin menghapus arsip ini?');">
+                                @csrf
+                                @method('DELETE')
+                                <button class="btn btn-danger btn-sm" type="submit">Hapus</button>
+                            </form>
+                            <a href="{{ asset('storage/' . $arsip->file_path) }}" class="btn btn-warning btn-sm" target="_blank" download>Unduh</a>
+                            <a href="{{ route('arsip.show', $arsip) }}" class="btn btn-info btn-sm">Lihat</a>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="5" class="text-center">Data arsip surat tidak ditemukan.</td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
 
-        <div class="section-footer">
-            <a href="{{ url('/unggah') }}" class="btn btn-primary">Arsipkan Surat..</a>
+        <div class="d-flex justify-content-center">
+            {{ $arsipSurats->links() }}
         </div>
-    </section>
+    </div>
+
+    <div class="section-footer">
+        <a href="{{ route('arsip.create') }}" class="btn btn-primary">Arsipkan Surat..</a>
+    </div>
+</section>
 @endsection

@@ -3,58 +3,72 @@
 @section('title', 'Kategori Surat')
 
 @section('content')
-    <section class="section">
-        <div class="section-header">
+<section class="section">
+    <div class="section-header">
         <h1>Kategori Surat</h1>
-        </div>
+    </div>
 
-        <div class="section-body">
-            <h2 class="section-title">Berikut ini adalah kategori yang bisa digunakan untuk melabeli surat</h2>
-            <p class="section-lead">Klik "Tambah" pada kolom aksi untuk menambahkan kategori baru</p>
+    <div class="section-body">
+        <h2 class="section-title">Berikut ini adalah kategori yang bisa digunakan untuk melabeli surat</h2>
+        <p class="section-lead">Klik "Tambah" pada kolom aksi untuk menambahkan kategori baru</p>
+        
+        @if(session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
 
-            {{-- Form Pencarian --}}
-            <form method="GET" action="{{ url('/arsip') }}" class="mb-4">
-                <div class="row align-items-center">
-                    <div class="col-md-2">
-                        <label class="font-weight-bold">Cari Kategori</label>
-                    </div>
-                    <div class="col-md-6">
-                        <input type="text" name="search" class="form-control" placeholder="Masukkan kata kunci..." value="{{ request('search') }}">
-                    </div>
-                    <div class="col-md-2">
-                        <button type="submit" class="btn btn-primary btn-block">Cari</button>
-                    </div>
+        <form method="GET" action="{{ route('categories.index') }}" class="mb-4">
+            <div class="row align-items-center">
+                <div class="col-md-2">
+                    <label class="font-weight-bold">Cari Surat</label>
                 </div>
-            </form>
+                <div class="col-md-6">
+                    <input type="text" name="search" class="form-control" placeholder="Masukkan kata kunci..." value="{{ request('search') }}">
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary btn-block">Cari</button>
+                </div>
+            </div>
+        </form>
 
-            {{-- Tabel Data Kategori --}}
-            <div class="table-responsive">
-                <table class="table table-striped table-bordered">
-                    <thead>
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead>
+                    <tr>
+                        <th>Id Kategori</th>
+                        <th>Nama Kategori</th>
+                        <th>Keterangan</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($categories as $category)
                         <tr>
-                            <th>Id kategori</th>
-                            <th>Nama Kategori</th>
-                            <th>Keterangan</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>Undangan</td>
-                            <td>Undangan Rapat Bulanan</td>
+                            <td>{{ $category->id }}</td>
+                            <td>{{ $category->nama_kategori }}</td>
+                            <td>{{ $category->judul }}</td>
                             <td>
-                                <a href="#" class="btn btn-danger btn-sm">Hapus</a>
-                                <a href="#" class="btn btn-info btn-sm">Edit</a>
+                                <a href="{{ route('categories.edit', $category->id) }}" class="btn btn-info btn-sm">Edit</a>
+                                <form action="{{ route('categories.destroy', $category->id) }}" method="POST" style="display:inline-block;" onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="btn btn-danger btn-sm">Hapus</button>
+                                </form>
                             </td>
                         </tr>
-                    </tbody>
-                </table>
-            </div>
+                    @empty
+                        <tr>
+                            <td colspan="4" class="text-center">Tidak ada kategori ditemukan.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
+    </div>
 
-        <div class="section-footer">
-            <a href="{{ url('/') }}" class="btn btn-primary">Tambah Kategori Baru...</a>
-        </div>
-    </section>
+    <div class="section-footer">
+        <a href="{{ route('categories.create') }}" class="btn btn-primary">Tambah Kategori Baru...</a>
+    </div>
+</section>
 @endsection

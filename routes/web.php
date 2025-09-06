@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\ArsipSuratController;
+use App\Http\Controllers\CategoriesController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,37 +15,41 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('dashboard.home');
-});
+// Route::get('/', function () {
+//     return view('dashboard.home');
+// });
 
-Route::get('/unggah', function () {
-    return view('letters.upload');
-});
+// Route::get('/unggah', function () {
+//     return view('letters.upload');
+// });
 
-Route::get('/lihat', function () {
-    return view('letters.read');
-});
+// Route::get('/lihat', function () {
+//     return view('letters.read');
+// });
 
-Route::get('/update', function () {
-    return view('letters.update');
-});
+// Route::get('/update', function () {
+//     return view('letters.update');
+// });
+
+Route::resource('arsip', ArsipSuratController::class);
+
+// Route::get('/kategori', function () {
+//     return view('dashboard.category');
+// });
+
+// Route::get('/tambah-kategori', function () {
+//     return view('categories.create');
+// });
 
 
-Route::get('/kategori', function () {
-    return view('dashboard.category');
-});
-
-Route::get('/tambah-kategori', function () {
-    return view('categories.create');
-});
+// Route::get('/ubah-kategori', function () {
+//     return view('categories.update');
+// });
 
 
-Route::get('/ubah-kategori', function () {
-    return view('categories.update');
-});
+Route::resource('categories', CategoriesController::class);
 
-Route::get('/tentang', function () {
+Route::get('/about', function () {
     return view('dashboard.about');
 });
 
