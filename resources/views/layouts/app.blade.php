@@ -52,5 +52,6 @@
   <script src="{{asset('assets/js/custom.js')}}"></script>
 
   <!-- Page Specific JS File -->
+  <script src="{{ asset('assets/js/upload.js') }}"></script>
 </body>
 </html>

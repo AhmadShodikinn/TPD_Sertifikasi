@@ -1,29 +1,30 @@
 <aside id="sidebar-wrapper">
-          <div class="sidebar-brand">
-            <a href="index.html">Stisla</a>
-          </div>
-          <div class="sidebar-brand sidebar-brand-sm">
-            <a href="index.html">St</a>
-          </div>
+    <div class="sidebar-brand">
+        <a href="{{ url('/') }}">TPD Sertifikasi</a>
+    </div>
+    <div class="sidebar-brand sidebar-brand-sm">
+        <a href="{{ url('/') }}">TPDS</a>
+    </div>
 
-          <ul class="sidebar-menu">
-            @section('sidebar')
-                <li class="menu-header">Dashboard</li>
-                <li class="nav-item dropdown">
-                <a href="#" class="nav-link has-dropdown"><i class="fas fa-fire"></i><span>Dashboard</span></a>
-                    <ul class="dropdown-menu">
-                        <li><a class="nav-link" href="index-0.html">General Dashboard</a></li>
-                        <li><a class="nav-link" href="index.html">Ecommerce Dashboard</a></li>
-                    </ul>
-                </li>
-            @show
-        </ul>
+    <ul class="sidebar-menu">
+        @section('sidebar')
+        <li class="menu-header">Menu</li>
 
-       
-
-            <div class="mt-4 mb-4 p-3 hide-sidebar-mini">
-              <a href="https://getstisla.com/docs" class="btn btn-primary btn-lg btn-block btn-icon-split">
-                <i class="fas fa-rocket"></i> Documentation
-              </a>
-            </div>
-        </aside>
+        <li>
+            <a class="nav-link" href="{{ url('/') }}">
+                <i class="fas fa-archive"></i> <span>Arsip</span>
+            </a>
+        </li>
+        <li>
+            <a class="nav-link" href="{{ url('/kategori') }}">
+                <i class="fas fa-folder"></i> <span>Kategori Surat</span>
+            </a>
+        </li>
+        <li>
+            <a class="nav-link" href="{{ url('/about') }}">
+                <i class="fas fa-info-circle"></i> <span>About</span>
+            </a>
+        </li>
+        @show
+    </ul>
+</aside>

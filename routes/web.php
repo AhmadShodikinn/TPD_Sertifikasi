@@ -17,4 +17,36 @@ Route::get('/', function () {
     return view('dashboard.home');
 });
 
+Route::get('/unggah', function () {
+    return view('letters.upload');
+});
+
+Route::get('/lihat', function () {
+    return view('letters.read');
+});
+
+Route::get('/update', function () {
+    return view('letters.update');
+});
+
+
+Route::get('/kategori', function () {
+    return view('dashboard.category');
+});
+
+Route::get('/tambah-kategori', function () {
+    return view('categories.create');
+});
+
+
+Route::get('/ubah-kategori', function () {
+    return view('categories.update');
+});
+
+Route::get('/tentang', function () {
+    return view('dashboard.about');
+});
+
+
+
 
