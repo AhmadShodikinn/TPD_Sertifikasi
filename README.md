@@ -1,66 +1,105 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Aplikasi Arsip Surat - Proyek Uji Kompetensi BNSP
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Merupakan proyek aplikasi web yang dibangun untuk memenuhi skenario tugas praktik demonstrasi pada Sertifikasi Kompetensi BNSP skema **"Pemrograman Software Komputer"**. Proyek ini dikembangkan menggunakan **Laravel 10** dengan database **MySQL**, dan antarmuka pengguna berbasis **Stisla (Bootstrap 4)**.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🎯 Tujuan
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Membuat aplikasi berbasis web untuk membantu perangkat desa atau kelurahan dalam mengelola arsip surat resmi. Aplikasi ini memungkinkan pengguna untuk **mengunggah**, **mencari**, **melihat**, **mengunduh**, dan **menghapus** surat dalam format PDF.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## ✨ Fitur Aplikasi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Manajemen Arsip Surat:
+- Upload surat baru dalam format PDF.
+- Menampilkan daftar surat yang telah diarsipkan.
+- Pencarian surat berdasarkan **judul**, **nomor**, atau **kategori**.
+- Preview surat langsung (via iframe).
+- Unduh surat arsip.
+- Edit dan hapus surat.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### Manajemen Kategori Surat:
+- CRUD kategori surat (tambah, ubah, hapus).
+- Validasi input kategori.
+- Pencarian kategori.
+- Digunakan sebagai label/tag untuk surat.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Antarmuka Pengguna:
+- UI responsif dengan template **Stisla** (Bootstrap 4).
+- Modal konfirmasi hapus.
+- Alert notifikasi.
+- Pagination.
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## ⚙️ Langkah-langkah Instalasi
 
-### Premium Partners
+### 1. Clone Proyek
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+```bash
+git clone https://github.com/username/arsip-surat-app.git
+cd arsip-surat-app
+```
 
-## Contributing
+### 2. Install Dependency Backend & Frontend
+```bash
+composer install
+npm install && npm run dev
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Konfigurasi .env
+Salin file .env dari .env.example:
 
-## Code of Conduct
+cp .env.example .env
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-## Security Vulnerabilities
+### 4.Kemudian ubah konfigurasi berikut sesuai koneksi database lokal Anda:
+```bash
+DB_DATABASE=nama_database_anda
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 5. Generate Key dan Migrasi Database
+```bash
+php artisan key:generate
+php artisan migrate
+```
 
-## License
+Jika sudah ada file .sql, import via phpMyAdmin atau terminal:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+File: database/arsip_surat.sql
+
+### 6. Jalankan Aplikasi
+```bash
+php artisan serve
+```
+
+Akses melalui: http://localhost:8000
+
+
+---
+
+## 📸Screenshot
+![gambar 1 arsip surat](https://github.com/user-attachments/assets/a3795831-2e6b-4945-9eb4-f05d965c06f8)
+![gambar 2 upload surat](https://github.com/user-attachments/assets/b32eb5d8-0513-49e3-8b8f-a5f55b9588fb)
+![gambar 3 hapus surat](https://github.com/user-attachments/assets/da21c206-49ae-49d0-b67a-48de44f55371)
+![gambar 4 lihat surat](https://github.com/user-attachments/assets/c8152968-0122-4ff2-ad6f-7b561ad35caa)
+![gambar 5 kategori surat](https://github.com/user-attachments/assets/b9cdc808-4062-4223-9803-280efc98d34d)
+![gambar 6 tambah surat](https://github.com/user-attachments/assets/4b3eff24-961a-4cc4-978b-15e24b0cded3)
+![gambar 7 tentang ](https://github.com/user-attachments/assets/cbac6e6a-5af4-482d-a0b8-8f8f42557681)
+
+## 🙋‍♂️Tentang Saya
+
+Aplikasi Arsip Surat Digital ini disusun dan dikembangkan oleh:
+
+**Nama:** Ahmad Shodikin  
+**NIM:** 2141762132  
+**Program Studi:** Sistem Informasi Bisnis  
+**Politeknik Negeri Malang**  
+**Tahun:** 2025
+
+Aplikasi ini dibuat untuk memenuhi kebutuhan Uji Kompetensi Sertifikasi pada skema **Pemrograman Software Komputer**.
+
