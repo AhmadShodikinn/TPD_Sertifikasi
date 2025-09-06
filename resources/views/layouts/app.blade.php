@@ -37,6 +37,32 @@
     </div>
   </div>
 
+  <!-- modal delete action -->
+  <div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+          <form method="POST" id="confirmDeleteForm">
+              @csrf
+              @method('DELETE')
+
+              <div class="modal-content">
+                  <div class="modal-header bg-danger text-white">
+                      <h5 class="modal-title" id="confirmDeleteModalLabel">Konfirmasi Hapus</h5>
+                      <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                          <span>&times;</span>
+                      </button>
+                  </div>
+                  <div class="modal-body">
+                      <p>Apakah Anda yakin ingin menghapus <strong id="confirmDeleteName">item ini</strong>?</p>
+                  </div>
+                  <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+                      <button type="submit" class="btn btn-danger">Ya, Hapus</button>
+                  </div>
+              </div>
+          </form>
+      </div>
+  </div>
+
   <!-- General JS Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
@@ -53,5 +79,6 @@
 
   <!-- Page Specific JS File -->
   <script src="{{ asset('assets/js/upload.js') }}"></script>
+  <script src="{{ asset('assets/js/confirm_delete.js') }}"></script>
 </body>
 </html>

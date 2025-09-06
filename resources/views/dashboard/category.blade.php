@@ -50,11 +50,13 @@
                             <td>{{ $category->judul }}</td>
                             <td>
                                 <a href="{{ route('categories.edit', $category->id) }}" class="btn btn-info btn-sm">Edit</a>
-                                <form action="{{ route('categories.destroy', $category->id) }}" method="POST" style="display:inline-block;" onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button class="btn btn-danger btn-sm">Hapus</button>
-                                </form>
+                                <button class="btn btn-danger btn-sm"
+                                        data-toggle="modal"
+                                        data-target="#confirmDeleteModal"
+                                        data-url="{{ route('categories.destroy', $category->id) }}"
+                                        data-name="{{ $category->nama_kategori }}">
+                                    Hapus
+                                </button>
                             </td>
                         </tr>
                     @empty

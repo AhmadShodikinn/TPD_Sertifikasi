@@ -45,11 +45,13 @@
                         <td>{{ $arsip->judul }}</td>
                         <td>{{ \Carbon\Carbon::parse($arsip->waktu_unggah)->format('Y-m-d H:i') }}</td>
                         <td>
-                            <form action="{{ route('arsip.destroy', $arsip) }}" method="POST" style="display:inline-block;" onsubmit="return confirm('Yakin ingin menghapus arsip ini?');">
-                                @csrf
-                                @method('DELETE')
-                                <button class="btn btn-danger btn-sm" type="submit">Hapus</button>
-                            </form>
+                            <button class="btn btn-danger btn-sm"
+                                        data-toggle="modal"
+                                        data-target="#confirmDeleteModal"
+                                        data-url="{{ route('arsip.destroy', $arsip->id) }}"
+                                        data-name="{{ $arsip->judul }}">
+                                    Hapus
+                            </button>
                             <a href="{{ asset('storage/' . $arsip->file_path) }}" class="btn btn-warning btn-sm" target="_blank" download>Unduh</a>
                             <a href="{{ route('arsip.show', $arsip) }}" class="btn btn-info btn-sm">Lihat</a>
                         </td>
